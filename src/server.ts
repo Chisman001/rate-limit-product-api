@@ -1,6 +1,8 @@
 import express from "express";
 import morgan from "morgan";
 
+import rateLimitRoutes from "./routes/rateLimit";
+
 const app = express();
 
 app.use(express.json());
@@ -11,6 +13,8 @@ app.get("/", (req, res) => {
     message: "API is running",
   });
 });
+
+app.use("/", rateLimitRoutes);
 
 const PORT = 3000;
 
