@@ -1,5 +1,6 @@
 import express from "express";
 import morgan from "morgan";
+import productRoutes from "./routes/products";
 
 import rateLimitRoutes from "./routes/rateLimit";
 
@@ -21,3 +22,7 @@ const PORT = 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
+
+app.use("/", rateLimitRoutes);
+
+app.use("/", productRoutes);
